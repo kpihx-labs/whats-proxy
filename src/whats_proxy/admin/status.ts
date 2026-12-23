@@ -17,6 +17,7 @@ import {
   readFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { homedir } from "node:os";
 import { execSync } from "node:child_process";
 
 import {
@@ -115,7 +116,7 @@ export async function adminStatus(): Promise<Output> {
 
   // Service file installed
   const serviceTarget = join(
-    process.env.HOME || "/home/kpihx",
+    process.env.HOME || homedir(),
     ".config", "systemd", "user", "whats-proxy@.service",
   );
   const serviceInstalled = existsSync(serviceTarget);

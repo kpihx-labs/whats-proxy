@@ -48,8 +48,8 @@ async function createDb(phone: string) {
  *   A JSON envelope with the backup details or an error.
  *
  * Examples:
- *   await adminBackup({ phone: "33605957785" })
- *   // => { status: "ok", backup: ".../33605957785-20260831-195000.db", size_kb: 1770, integrity: "ok" }
+ *   await adminBackup({ phone: "15550000000" })
+ *   // => { status: "ok", backup: ".../15550000000-20260831-195000.db", size_kb: 1770, integrity: "ok" }
  */
 export async function adminBackup(opts: { phone?: string }): Promise<Output> {
   const accounts = readAccounts();

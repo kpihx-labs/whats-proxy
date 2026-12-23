@@ -325,6 +325,20 @@ const MESSAGE_ACTIONS = [
   "forward-message", "send-batch", "send-reaction", "delete-message",
 ];
 
+/**
+ * Escape JSON text embedded in HTML <script> blocks so untrusted payload data
+ * cannot close the script element (</script>), open HTML comments, or break
+ * JS/JSON line parsing (U+2028/U+2029). Escapes stay valid JSON string content.
+ */
+export function escapeJsonForScript(raw: string): string {
+  return raw
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
 function renderTemplate(
   templatePath: string,
   requestId: string,
@@ -347,12 +361,13 @@ function renderTemplate(
   } catch {
     return `<!doctype html><html><body><h2>Template not found: ${templatePath}</h2></body></html>`;
   }
-  html = html.replace(/\{\{FUNC_NAME\}\}/g, action);
-  html = html.replace(/\{\{PAYLOAD_JSON\}\}/g, payloadDisplay);
-  html = html.replace(/\{\{REQUEST_ID\}\}/g, requestId);
-  html = html.replace(/\{\{REFERENCED_MSG\}\}/g, refMsgDisplay);
-  html = html.replace(/\{\{RESOLVED_NAMES\}\}/g, JSON.stringify(resolvedNames || {}));
-  html = html.replace(/\{\{ACCOUNT_PHONE\}\}/g, accountPhone || "unknown");
+  // Function replacements avoid $& / $' interpretation in the replacement string.
+  html = html.replace(/\{\{FUNC_NAME\}\}/g, () => action);
+  html = html.replace(/\{\{PAYLOAD_JSON\}\}/g, () => escapeJsonForScript(payloadDisplay));
+  html = html.replace(/\{\{REQUEST_ID\}\}/g, () => requestId);
+  html = html.replace(/\{\{REFERENCED_MSG\}\}/g, () => escapeJsonForScript(refMsgDisplay));
+  html = html.replace(/\{\{RESOLVED_NAMES\}\}/g, () => escapeJsonForScript(JSON.stringify(resolvedNames || {})));
+  html = html.replace(/\{\{ACCOUNT_PHONE\}\}/g, () => accountPhone || "unknown");
   return html;
 }
 

@@ -366,6 +366,58 @@ describe("LocalWebBackend and display context", () => {
       process.stderr.write = originalWrite;
     }
   });
+
+  test("escapes </script> breakout in embedded review JSON (hitl.html and message-review.html)", async () => {
+    const attack = "</script><script>alert(1)</script>";
+    const payload = { ...PAYLOAD, text: attack, notes: "a&b\u2028c\u2029d" };
+    const stderr: string[] = [];
+    const originalWrite = process.stderr.write.bind(process.stderr);
+    process.stderr.write = ((chunk: string) => { stderr.push(String(chunk)); return true; }) as never;
+    try {
+      for (const action of ["send-text", "chat-manage"]) {
+        stderr.length = 0;
+        const review = new LocalWebBackend(5).requestApproval(makeRequest({
+          request_id: "0123456789abcdef0123456789abcdef",
+          action,
+          payload,
+          original_payload: payload,
+          review_mode: action === "send-text" ? "diff" : "card",
+          display_context: {
+            resolved_names: { "33600000000@s.whatsapp.net": attack },
+            referenced_msg: { text: attack },
+            account_phone: "33600000000",
+          },
+        }));
+        for (let attempt = 0; attempt < 30 && stderr.length === 0; attempt++) await Bun.sleep(10);
+        const url = stderr.join("").match(/🔗 (http:\/\/127\.0\.0\.1:\d+\/review\?id=[a-f0-9-]+)\n/)?.[1];
+        expect(url).toBeDefined();
+        const html = await (await fetch(url!)).text();
+        // Only the legitimate closing tags of each <script> block may appear.
+        expect(html.match(/<\/script>/g)?.length).toBe(html.match(/<script\b/g)?.length);
+        expect(html).not.toContain(attack);
+        expect(html).not.toContain("<script>alert(1)</script>");
+        expect(html).toContain("\\u003c/script\\u003e\\u003cscript\\u003ealert(1)\\u003c/script\\u003e");
+        expect(html).toContain("a\\u0026b\\u2028c\\u2029d");
+        // Escaped JSON remains parseable for the review UI.
+        const embedded = html.match(/<script type="application\/json" id="payload-data">([\s\S]*?)<\/script>/)?.[1];
+        expect(JSON.parse(embedded!)).toMatchObject({ text: attack });
+
+        // Approve so the local server closes cleanly.
+        const id = html.match(/id:\s*'([^']+)'/)?.[1];
+        expect(id).toBeDefined();
+        const baseUrl = url!.split("/review?")[0];
+        const approved = await fetch(`${baseUrl}/submit`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id, status: "approved", payload }),
+        });
+        expect(approved.status).toBe(200);
+        expect((await review).status).toBe("approved");
+      }
+    } finally {
+      process.stderr.write = originalWrite;
+    }
+  });
 });
 
 describe("protectAction end-to-end with external backend", () => {

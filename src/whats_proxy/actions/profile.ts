@@ -48,10 +48,10 @@ Parameters:
 Examples:
     - Read current name:
         \`whats-proxy do profile-name '{"action":"get"}'\`
-        → {"name":"KπX"}
+        → {"name":"Example User"}
     - Change name:
-        \`whats-proxy do profile-name '{"action":"edit","name":"Ivann"}'\`
-        → {"status":"updated","name":"Ivann"}`,
+        \`whats-proxy do profile-name '{"action":"edit","name":"Example User"}'\`
+        → {"status":"updated","name":"Example User"}`,
   },
   {
     meta: {

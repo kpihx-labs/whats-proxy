@@ -34,7 +34,7 @@ Parameters: (none)
 
 Examples:
     - \`whats-proxy do connection-status '{}'\`
-    → {"state":"open","user":{"id":"33605957785@s.whatsapp.net","name":"KπX"},"store_stats":{"chats":85,"contacts":250,"messages":12500},"reconnect_attempts":0}`,
+    → {"state":"open","user":{"id":"15550000000@s.whatsapp.net","name":"Example User"},"store_stats":{"chats":85,"contacts":250,"messages":12500},"reconnect_attempts":0}`,
   },
   {
     meta: {
