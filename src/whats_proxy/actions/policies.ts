@@ -14,6 +14,7 @@
 
 import type { ActionContext, ActionDef, ActionHandler } from "./types.ts";
 import { requestApproval } from "../hitl.ts";
+import { canonicalJson } from "../hitl/provider.ts";
 import { errResult } from "../helpers.ts";
 
 type Predicate = (args: Record<string, unknown>) => boolean;
@@ -226,13 +227,20 @@ export function protectAction(definition: ActionDef, policy: ActionPolicy | unde
       if (needsApproval) {
         const isMessageAction = ["send-text", "send-image", "send-video", "send-audio", "send-document", "send-sticker", "send-location", "send-contact", "send-poll", "send-reaction", "edit-message", "forward-message", "send-batch"].includes(definition.meta.action);
         const accountPhone = String(context.sock?.user?.id?.split(":")[0] || "unknown");
-        const review = await requestApproval(definition.meta.action, args, { reviewMode: isMessageAction ? "message" : "default", store: context.store, accountPhone });
-        if (review.status !== "approved" || !review.payload) {
+        const locksIdentity = Boolean(policy.preflight && (policy.lockIdentity?.(args) ?? true));
+        const lockedFields = locksIdentity ? (policy.identityFields || []) : [];
+        const review = await requestApproval(definition.meta.action, args, {
+          reviewMode: isMessageAction ? "message" : "default",
+          store: context.store,
+          accountPhone,
+          lockedFields,
+          schema: definition.schema,
+        });
+        if ((review.status !== "approved" && review.status !== "adjusted") || !review.payload) {
           return { meta: { status: "rejected", comment: review.comment, edited: false }, data: null };
         }
-        const locksIdentity = policy.preflight && (policy.lockIdentity?.(args) ?? true);
-        if (locksIdentity && policy.identityFields?.some((field) => review.payload![field] !== args[field])) {
-          return errResult(`Reviewed payload changed a locked preflight identity field: ${policy.identityFields.join(", ")}.`);
+        if (lockedFields.some((field) => canonicalJson(review.payload![field]) !== canonicalJson(args[field]))) {
+          return errResult(`Reviewed payload changed a locked preflight identity field: ${lockedFields.join(", ")}.`);
         }
         approvedArgs = review.payload;
         const output = await original(approvedArgs, context);
