@@ -192,4 +192,5 @@ src/whats_proxy/
 
 ## License
 
-MIT
+[Business Source License 1.1](LICENSE) (BUSL-1.1), converting to
+GNU Affero General Public License v3.0 only (AGPL-3.0-only) on 2030-12-29.

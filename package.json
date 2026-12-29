@@ -1,6 +1,6 @@
 {
   "name": "whats-proxy",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Non-MCP WhatsApp CLI proxy — Bun toolchain, Node.js/Baileys runtime, and tick-proxy safety standard.",
   "type": "module",
   "bin": {
@@ -11,7 +11,8 @@
     "bin",
     "README.md",
     "CONTRACT.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "LICENSE"
   ],
   "scripts": {
     "check": "bunx tsc --noEmit && bun test",
@@ -37,5 +38,5 @@
     "bun": ">=1.1.0",
     "node": ">=24.0.0"
   },
-  "license": "MIT"
+  "license": "BUSL-1.1"
 }

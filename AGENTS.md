@@ -56,8 +56,9 @@ make test         # unit tests only (51 tests, 1554 expects)
 make smoke        # end-to-end CLI + daemon + dispatch (isolated state)
 make stress       # daemon race stress test (O_EXCL lock arbitration, default 8 spawns)
 make runtime-smoke # verify the installed Node.js execution path
-make install      # bun link global
-make git-push     # push to github + gitlab (both remotes)
+make install      # clean non-editable global install (pack tarball + bun install -g)
+make install-dev  # editable bun link global (dev only)
+make git-push     # push current branch to gitlab + github (both remotes)
 ```
 
 ## Structure
