@@ -70,7 +70,7 @@ function parsePayload(payload: string | undefined): Record<string, unknown> {
 
 // ── Autosave ─────────────────────────────────────────────────────────────────
 
-const AUTOSAVE_DIR = join(process.env.TMPDIR || "/tmp", "whats-proxy-autosave");
+const AUTOSAVE_DIR = "/var/tmp/whats-proxy-autosave";
 
 function writeJson(path: string, data: Output) {
   mkdirSync(join(path, ".."), { recursive: true });

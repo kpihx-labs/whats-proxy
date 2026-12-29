@@ -135,7 +135,7 @@ export function statePaths(cfg: AppConfig) {
     pidFile: join(dir, "whats-proxy.pid"),
     sockFile: join(dir, "whats-proxy.sock"),
     lockFile: join(dir, "whats-proxy.lock"),
-    autosaveDir: "/tmp/whats-proxy-autosave",
+    autosaveDir: "/var/tmp/whats-proxy-autosave",
   };
 }
 
@@ -154,7 +154,7 @@ export function statePaths(cfg: AppConfig) {
  *   ensureDirs({ state_directory: "/tmp/ws" } as AppConfig).auth
  *   // => "/tmp/ws/state"
  *   ensureDirs({ state_directory: "/tmp/ws" } as AppConfig).autosaveDir
- *   // => "/tmp/whats-proxy-autosave"
+ *   // => "/var/tmp/whats-proxy-autosave"
  */
 export function ensureDirs(cfg: AppConfig) {
   const p = statePaths(cfg);
@@ -174,7 +174,7 @@ export function accountStatePaths(phone: string, cfg?: AppConfig) {
     pidFile: join(dir, "daemon.pid"),
     sockFile: join(dir, "daemon.sock"),
     lockFile: join(dir, "daemon.lock"),
-    autosaveDir: "/tmp/whats-proxy-autosave",
+    autosaveDir: "/var/tmp/whats-proxy-autosave",
   };
 }
 

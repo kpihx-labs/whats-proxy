@@ -53,7 +53,7 @@ whats-proxy --version
 - **`admin`** — auth lifecycle and daemon management. Always JSON output; refuses `-f`/`-o` (exit 2).
 - **`admin daemon stop`** — cleanly stops the daemon: store snapshot persisted, session credentials kept. Next `do` auto-spawns it again.
 - Every response is an envelope: `{ "meta": { "status": "ok"|"error", "comment": "", "edited": false }, "data": {...} }`.
-- Errors exit `1` with the envelope on stderr. Autosave writes each call to `/tmp/whats-proxy-autosave/`.
+- Errors exit `1` with the envelope on stderr. Autosave writes each call to `/var/tmp/whats-proxy-autosave/`.
 - **Idle exit** — configurable via `WHATS_PROXY_MAX_IDLE_MINUTES` (default 30). `ping` does NOT count as activity.
 - **Mandatory review** — consequential `do` actions open a local editable review page and fail closed after 600 seconds. Destructive actions preflight local targets and lock their identifiers; no bypass exists.
 

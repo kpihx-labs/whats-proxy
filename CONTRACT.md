@@ -17,7 +17,7 @@ unique requirement: a **persistent daemon** owning a Baileys socket and local St
 - **`meta` + `data` envelope** — every response, always
 - **Docstring-driven `--help`** — the docstring IS the documentation (single source of truth)
 - **HITL web UI** — destructive and send-touching operations require human approval
-- **Autosave** — every `do` execution snapshots to `/tmp/whats-proxy-autosave/`
+- **Autosave** — every `do` execution snapshots to `/var/tmp/whats-proxy-autosave/`
 - **TypeScript + Zod + Bun toolchain + Node.js runtime** — Bun owns install/test/build, Node.js runs Baileys
 - **Daemon** — Baileys requires persistent socket + Store; `O_CREAT|O_EXCL` lockfile for single-owner arbitration
 - **NO Docker** — explicitly excluded (same as `tick-proxy`)
@@ -112,7 +112,7 @@ WhatsApp pairing is inherently interactive (QR scan or code entry on the phone).
 auto-starts the daemon. If no session exists (`state/creds.json` missing), returns an error
 envelope with hint `whats-proxy admin setup`.
 
-**Autosave:** every `do` execution writes `/tmp/whats-proxy-autosave/{action}_{YYYYmmdd_HHMMSS}.json`.
+**Autosave:** every `do` execution writes `/var/tmp/whats-proxy-autosave/{action}_{YYYYmmdd_HHMMSS}.json`.
 When `-o` is given, the file path is printed instead of the autosave path (both are always written).
 
 ---
@@ -537,7 +537,7 @@ whats-proxy
 ┌─────────────────────────────────────────────────────────────────┐
 │  bin/whats-proxy.mjs         Node.js + tsx launcher              │
 │  ~/.config/whats-proxy/      state/ + socket + lockfile           │
-│  /tmp/whats-proxy-autosave/  action snapshots                    │
+│  /var/tmp/whats-proxy-autosave/  action snapshots                    │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
