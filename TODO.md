@@ -24,3 +24,8 @@
 - [x] Secure pairing lifecycle (0700 auth dirs, --start-service) (2026-09-02).
 - [x] Community create + join live-tested successfully (2026-09-02).
 - [x] Documentation audit — all counts fixed to 68 (2026-09-02).
+
+## Open Issue — Baileys 7.4.0 & QR Pairing (`2027-01-01`)
+
+- Switched `@whiskeysockets/baileys` from `ayusc/Baileys` (404 upstream) to `npm:baileys@latest` (`7.4.0`) and added `@lid` → `@s.whatsapp.net` resolution in `send-text`.
+- **Risk to watch:** `ayusc/Baileys` was originally adopted in `eb1fe20` for 3 upstream QR pairing fixes. Already-paired accounts (`336`, `337`) are unaffected, but if QR pairing (`whats-proxy admin auth login`) fails on a new account with `baileys@7.4.0`, verify whether those QR pairing fixes are missing and apply a targeted fix (or switch to a maintained fork).
