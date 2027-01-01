@@ -143,7 +143,13 @@ export default [
       returns: "{ status, jid, message_id, timestamp }",
     },
     handler: requireApproval("default")(async ({ jid, text, quoted_id, mentions }, { sock, store }) => {
-      const to = phoneToJid(String(jid));
+      let to = phoneToJid(String(jid));
+      if (to.endsWith("@lid") && store) {
+        const contact = store.getContact(to);
+        if (contact?.phoneNumber) {
+          to = phoneToJid(contact.phoneNumber);
+        }
+      }
       const content: Record<string, unknown> = { text: String(text) };
       const opts = _buildSendOpts({ quoted_id, mentions }, store);
       if (mentions) content.mentions = mentions;

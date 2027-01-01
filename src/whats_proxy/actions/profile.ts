@@ -74,7 +74,7 @@ Examples:
         return okResult({ about: entry?.about || entry?.status || "", setAt: entry?.setAt || null });
       }
       if (action === "edit") {
-        await sock.updateProfileStatus(String(text ?? ""), "", 0);
+        await sock.updateProfileStatus(String(text ?? ""));
         return okResult({ status: "updated", about: text });
       }
       return errResult(`Unknown action: ${action}. Use 'get' or 'edit'.`);

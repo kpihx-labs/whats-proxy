@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@whiskeysockets/baileys": "ayusc/Baileys",
+    "@whiskeysockets/baileys": "npm:baileys@latest",
     "better-sqlite3": "^13.0.3",
     "pino": "^9.0.0",
     "qrcode": "^1.5.4",
